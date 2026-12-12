@@ -20,7 +20,7 @@ It ends with a summary (warnings, failures, next steps) and exits 0 when clean, 
 
 ## Fixes (`--fix`)
 
-Every fix the run found is listed first, with its impact. Each one re-tests the problem before it acts and verifies the result after. Edited files are backed up first and the undo is printed. It fixes only the failed part, never re-runs the configuration wizard, and never applies a fix marked as wide or irreversible.
+Every fix the run found is listed in a Fixes section, with its impact, before anything is applied. Each one re-tests the problem before it acts and verifies the result after. Edited files are backed up first and the undo is printed. It fixes only the failed part, never re-runs the configuration wizard, and never applies a fix marked as wide or irreversible.
 
 - `--fix` (root) applies the no-downtime fixes: reinstalling missing connectors and their Python dependencies, RabbitMQ permissions, a SELinux policy for one denied FortiSOAR log path, log rotation, a root cron line with an unexpanded macro, an AIDE integrity baseline rebuild (minutes of background CPU), and archiving root's mailbox once its notices are dealt with.
 - `--fix --yes` also applies fixes that restart a service or reindex search. Without `--yes`, each one asks first.
